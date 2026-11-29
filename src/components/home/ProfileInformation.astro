@@ -1,0 +1,61 @@
+---
+import { Icon } from 'astro-icon/components'
+import ContactDialog from '../contact/ContactDialog.astro'
+import type { Translator } from '../../i18n'
+import { PROFILE_LINKS } from '../../lib/site'
+
+interface Props {
+  t: Translator
+}
+
+const { t } = Astro.props
+---
+
+<div class="space-y-4 lg:space-y-5">
+  <p
+    class="max-w-xl text-sm font-light text-neutral-700 sm:text-base lg:text-[1.0625rem] dark:text-neutral-300"
+  >
+    {t('hero.occupation')}
+  </p>
+  <h1
+    class="text-[clamp(2rem,5.2vw,4.5rem)] leading-[1.05] font-extrabold tracking-tight text-neutral-600 dark:text-white"
+  >
+    <span class="mb-1 block">{t('hero.greeting')}</span>
+    <span
+      class="bg-gradient-to-r from-violet-700 via-violet-800 to-blue-800 bg-clip-text text-transparent"
+    >
+      {t('hero.name')}
+    </span>
+  </h1>
+  <p
+    class="max-w-xl text-sm font-light text-neutral-700 sm:text-base lg:text-[1.0625rem] dark:text-neutral-300"
+  >
+    {t('hero.paragraph1')}
+  </p>
+  <p
+    class="max-w-xl text-sm font-light text-neutral-700 sm:text-base lg:text-[1.0625rem] dark:text-neutral-300"
+  >
+    {t('hero.paragraph2')}
+  </p>
+  <div class="flex items-center gap-3">
+    <div class="h-px w-12 bg-secondary dark:bg-secondary-dark"></div>
+    <p
+      class="text-[11px] font-light uppercase tracking-widest text-secondary dark:text-secondary-dark"
+    >
+      {t('hero.motto')}
+    </p>
+  </div>
+</div>
+<div class="flex flex-col flex-wrap items-center gap-3 sm:flex-row lg:gap-4">
+  <a
+    href={PROFILE_LINKS.curriculum}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={t('hero.cvAria')}
+    class="group flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-800 to-blue-700 px-6 py-3 font-medium text-white shadow-lg transition hover:from-violet-900 hover:to-blue-800 lg:px-7 lg:py-3.5"
+  >
+    <Icon name="lucide:file-text" class="mr-2 text-lg transition-transform group-hover:rotate-12 lg:mr-3 lg:text-xl" />
+    <span>{t('hero.cv')}</span>
+  </a>
+  <ContactDialog t={t} />
+</div>

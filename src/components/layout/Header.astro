@@ -1,0 +1,127 @@
+---
+import LogoIcon from '../../icons/LogoIcon.astro'
+import MoonIcon from '../../icons/MoonIcon.astro'
+import SunIcon from '../../icons/SunIcon.astro'
+import SystemIcon from '../../icons/SystemIcon.astro'
+import LanguageIcon from '../../icons/LanguageIcon.astro'
+import GithubIcon from '../../icons/GithubIcon.astro'
+import LinkedinIcon from '../../icons/LinkedinIcon.astro'
+import { localizedPath } from '../../i18n/paths'
+import type { Lang, Translator } from '../../i18n'
+import { PROFILE_LINKS } from '../../lib/site'
+
+interface Props {
+  lang: Lang
+  t: Translator
+}
+
+const { lang, t } = Astro.props
+const iconButton =
+  'flex h-9 w-9 items-center justify-center rounded-lg text-neutral-800 transition-all duration-200 hover:bg-gray-400/20 dark:text-neutral-100 dark:hover:bg-white/10'
+const menu =
+  'absolute right-0 top-full z-50 mt-1 hidden w-36 overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 shadow-lg dark:border-neutral-800 dark:bg-primary'
+const option =
+  'flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-neutral-700 transition-colors hover:bg-violet-800 hover:text-white dark:text-neutral-100'
+const langOption = (code: Lang) =>
+  code === lang ? `${option} bg-violet-800 text-white` : option
+---
+
+<header
+  class="relative z-50 w-full border-b border-neutral-200 transition-colors duration-300 dark:border-neutral-800"
+>
+  <div class="container relative mx-auto flex items-center justify-between px-2 py-2 lg:px-8">
+    <a
+      href={localizedPath(lang)}
+      aria-label={t('nav.home')}
+      class="flex items-center justify-center text-neutral-800 dark:text-neutral-100"
+    >
+      <LogoIcon />
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="relative">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label={t('menu.theme')}
+          aria-haspopup="menu"
+          aria-expanded="false"
+          class={iconButton}
+        >
+          <span class="hidden" data-theme-icon="system"><SystemIcon /></span>
+          <span class="hidden" data-theme-icon="light"><SunIcon /></span>
+          <span class="hidden" data-theme-icon="dark"><MoonIcon /></span>
+        </button>
+        <div id="theme-menu" data-theme-menu role="menu" class={menu}>
+          <button type="button" role="menuitem" data-theme="system" class={option}>
+            <SystemIcon class="h-4 w-4" />
+            {t('menu.system')}
+          </button>
+          <button type="button" role="menuitem" data-theme="light" class={option}>
+            <SunIcon class="h-4 w-4" />
+            {t('menu.light')}
+          </button>
+          <button type="button" role="menuitem" data-theme="dark" class={option}>
+            <MoonIcon class="h-4 w-4" />
+            {t('menu.dark')}
+          </button>
+        </div>
+      </div>
+      <div class="relative">
+        <button
+          type="button"
+          data-lang-toggle
+          aria-label={t('menu.language')}
+          aria-haspopup="menu"
+          aria-expanded="false"
+          class={iconButton}
+        >
+          <LanguageIcon />
+        </button>
+        <div id="lang-menu" data-lang-menu role="menu" class={menu}>
+          <a
+            role="menuitem"
+            data-lang="es"
+            hreflang="es"
+            href={localizedPath('es')}
+            class={langOption('es')}
+          >
+            {t('menu.spanish')}
+          </a>
+          <a
+            role="menuitem"
+            data-lang="en"
+            hreflang="en"
+            href={localizedPath('en')}
+            class={langOption('en')}
+          >
+            {t('menu.english')}
+          </a>
+        </div>
+      </div>
+      <a
+        href={PROFILE_LINKS.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('nav.github')}
+        class={iconButton}
+      >
+        <GithubIcon />
+      </a>
+      <a
+        href={PROFILE_LINKS.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('nav.linkedin')}
+        class={iconButton}
+      >
+        <LinkedinIcon />
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { mountHeader } from '../../lib/header'
+
+  document.addEventListener('astro:page-load', () => mountHeader())
+</script>

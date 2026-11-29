@@ -1,0 +1,73 @@
+---
+import '../styles/global.css'
+import { ClientRouter } from 'astro:transitions'
+import { localizedPath } from '../i18n/paths'
+import type { Lang } from '../i18n'
+import { SITE_URL } from '../lib/site'
+import { themeInitScript } from '../lib/theme'
+
+interface Props {
+  lang: Lang
+  title: string
+  description: string
+}
+
+const { lang, title, description } = Astro.props
+const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).href
+const englishUrl = new URL(localizedPath('en'), SITE_URL).href
+const spanishUrl = new URL(localizedPath('es'), SITE_URL).href
+const imageUrl = new URL('/images/og-image.webp', SITE_URL).href
+---
+
+<!doctype html>
+<html lang={lang} class="scrollbar-themed bg-neutral-100 dark:bg-primary">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="es" href={spanishUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <script is:inline set:html={themeInitScript}></script>
+  </head>
+  <body
+    class="min-h-svh bg-neutral-100 text-neutral-900 antialiased transition-colors duration-300 dark:bg-primary dark:text-neutral-100"
+  >
+    <ClientRouter />
+    <slot />
+  </body>
+</html>
+
+<script>
+  import { applyTheme, getTheme } from '../lib/theme'
+
+  document.addEventListener('astro:before-swap', () => {
+    document.documentElement.classList.add('no-transitions')
+  })
+
+  document.addEventListener('astro:after-swap', () => {
+    applyTheme(getTheme())
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove('no-transitions')
+    })
+  })
+</script>

@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #17191f;
+  --color-secondary: #ec7fff;
+  --color-secondary-dark: #954da1;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 960px;
+  --breakpoint-xl: 1280px;
+  --size-container-max: 960px;
+  --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes star-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.6);
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.scrollbar-themed {
+  scrollbar-color: #d4d4d4 #f5f5f4;
+}
+
+.scrollbar-themed::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scrollbar-themed::-webkit-scrollbar-track {
+  background-color: #f5f5f4;
+}
+
+.scrollbar-themed::-webkit-scrollbar-thumb {
+  background-color: #d4d4d4;
+  border: 2px solid #f5f5f4;
+  border-radius: 10px;
+}
+
+.dark.scrollbar-themed,
+.dark .scrollbar-themed {
+  scrollbar-color: #30343d #17191f;
+}
+
+.dark.scrollbar-themed::-webkit-scrollbar-track,
+.dark .scrollbar-themed::-webkit-scrollbar-track {
+  background-color: #17191f;
+}
+
+.dark.scrollbar-themed::-webkit-scrollbar-thumb,
+.dark .scrollbar-themed::-webkit-scrollbar-thumb {
+  background-color: #30343d;
+  border-color: #17191f;
+}
+
+html.no-transitions *,
+html.no-transitions *::before,
+html.no-transitions *::after {
+  transition: none !important;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(4px);
+}

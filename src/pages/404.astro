@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/layout/Header.astro'
+import Footer from '../components/layout/Footer.astro'
+import { getI18n } from '../i18n/utils'
+import { localizedPath } from '../i18n/paths'
+
+const { lang, t } = getI18n(Astro.url)
+---
+
+<BaseLayout lang={lang} title={t('errors.notFound')} description={t('errors.notFoundDescription')}>
+  <div
+    class="min-h-svh bg-neutral-100 transition-colors duration-300 dark:bg-primary"
+  >
+    <Header lang={lang} t={t} />
+    <main class="container mx-auto max-w-[600px] px-2 py-30 text-center lg:px-8">
+      <h1 class="text-7xl font-extrabold text-neutral-700 dark:text-white">404</h1>
+      <h2 class="mt-4 text-2xl font-semibold">{t('errors.notFound')}</h2>
+      <p class="mt-2 text-neutral-600 dark:text-neutral-300">{t('errors.notFoundDescription')}</p>
+      <a
+        href={localizedPath(lang)}
+        class="mt-6 inline-block rounded-lg bg-gradient-to-r from-violet-800 to-blue-700 px-6 py-3 font-medium text-white"
+      >
+        {t('errors.backToHome')}
+      </a>
+    </main>
+    <Footer lang={lang} t={t} />
+  </div>
+</BaseLayout>

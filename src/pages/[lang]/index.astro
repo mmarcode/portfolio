@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Header from '../../components/layout/Header.astro'
+import Footer from '../../components/layout/Footer.astro'
+import StarsBackground from '../../components/background/StarsBackground.astro'
+import LightBackground from '../../components/background/LightBackground.astro'
+import ProfileInformation from '../../components/home/ProfileInformation.astro'
+import ProfileImage from '../../components/home/ProfileImage.astro'
+import Skills from '../../components/home/Skills.astro'
+import { getI18n } from '../../i18n/utils'
+import { getLangPaths } from '../../i18n/paths'
+
+export const getStaticPaths = getLangPaths
+
+const { lang, t } = getI18n(Astro.url)
+---
+
+<BaseLayout lang={lang} title={t('meta.title')} description={t('meta.description')}>
+  <div
+    class="relative isolate flex min-h-svh flex-col overflow-x-clip bg-neutral-100 transition-colors duration-300 dark:bg-primary"
+  >
+    <StarsBackground />
+    <LightBackground />
+    <Header lang={lang} t={t} />
+    <main class="relative isolate flex flex-1 items-center">
+      <div class="container mx-auto w-full px-2 py-10 sm:py-14 lg:px-8 lg:py-8">
+        <div
+          class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16"
+        >
+          <div class="space-y-5 lg:space-y-6 xl:space-y-7">
+            <ProfileInformation t={t} />
+            <Skills t={t} />
+          </div>
+          <div class="w-full max-w-sm justify-self-center lg:max-w-md lg:justify-self-end">
+            <ProfileImage alt={t('profile.alt')} />
+          </div>
+        </div>
+      </div>
+    </main>
+    <Footer lang={lang} t={t} />
+  </div>
+</BaseLayout>

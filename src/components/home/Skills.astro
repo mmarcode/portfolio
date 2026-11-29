@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components'
+import type { TranslationKeys, Translator } from '../../i18n'
+
+interface Props {
+  t: Translator
+}
+
+const { t } = Astro.props
+
+const skills: Array<{ icon: string; label: TranslationKeys }> = [
+  { icon: 'logos:postgresql', label: 'skills.database' },
+  { icon: 'logos:git', label: 'skills.git' },
+  { icon: 'local:docker', label: 'skills.docker' },
+  { icon: 'logos:nodejs-icon', label: 'skills.node' },
+  { icon: 'logos:react', label: 'skills.react' },
+  { icon: 'logos:python', label: 'skills.python' },
+  { icon: 'logos:django-icon', label: 'skills.django' },
+]
+---
+
+<div
+  class="flex flex-col gap-5 border-t border-neutral-300 pt-6 sm:flex-row sm:items-center lg:pt-7 dark:border-neutral-800"
+>
+  <ul class="flex -space-x-3">
+    {
+      skills.map((skill) => (
+        <li
+          class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-neutral-600 text-white transition-all hover:-translate-y-1 hover:bg-gradient-to-br hover:from-violet-800 hover:to-blue-700 lg:h-10 lg:w-10 dark:border-neutral-900"
+          title={t(skill.label)}
+        >
+          <span class="sr-only">{t(skill.label)}</span>
+          <Icon name={skill.icon} class="text-xl lg:text-2xl" />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="text-sm text-neutral-600 dark:text-neutral-400">{t('about.technologies')}</p>
+</div>

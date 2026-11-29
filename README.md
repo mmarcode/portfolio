@@ -1,62 +1,76 @@
 <div align="center">
-<h2>
-    Portfolio
-</h2>
+<h1>Portfolio</h1>
 </div>
 
-<img src="docs/portada-min.webp"></img>
+<img src="docs/portada-min.webp" alt="Preview of the portfolio" />
 
-This is a modern, responsive portfolio built with Vite, React, and TailwindCSS. The project features a clean UI, dark/light mode support, multilingual support, and seamless deployment. It includes a fully automated development and production workflow using Docker and Makefile, ensuring portability and consistency across environments.
+A fast, accessible and bilingual personal portfolio built with Astro and Tailwind CSS. Pages are pre-rendered as static HTML, and JavaScript is only loaded for the theme toggle and the contact dialog.
 
-## 🛠️ Stack
+## Stack
 
-- [**Vite**](https://vite.dev/) - It is a development tool that seeks to provide a faster and more efficient development experience for modern web projects.
-- [**React**](https://react.dev/) - The library for web and native user interfaces.
-- [**Tailwind CSS**](https://tailwindcss.com/) - Open-source CSS framework for web design.
+- [Astro](https://astro.build/) - static site generation with no client-side runtime by default.
+- [Tailwind CSS](https://tailwindcss.com/) - utility-first styling through its official Vite plugin.
+- [astro-icon](https://astro-icon.dev/) - optimized local SVG icons from Iconify.
+- [EmailJS](https://www.emailjs.com/) - contact form delivery without a backend.
+- [TypeScript](https://www.typescriptlang.org/) - typed i18n dictionaries and client modules.
 
-## ✔️ Requisites to make up and running
+## Requirements
 
-* Ensure install [make](https://www.gnu.org/software/make/manual/make.html) command 🏰.
-* Ensure install the latest version of [docker](https://docs.docker.com/engine/install/) 🚢.
+- Node.js 22.23.4 or newer
+- npm
 
-## 🚀 Usage
+## Getting started
 
-1. Clone the [repository](https://github.com/mmarcode/curriculum-vitae)
-2. Run ```npm install``` to rebuild node modules
-3. Run ```npm run dev```
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-## 🧞 Commands
+The development server runs at `http://localhost:4321`.
 
-|     | Command          | Action                                        |
-| :-- | :--------------- | :-------------------------------------------- |
-| ⚙️  | `dev`           | Launch a local development server on  `localhost:4321`.  |
-| ⚙️  | `build`          | Checks for possible errors and makes production packaging in `./dist/`.      |
-| ⚙️  | `preview`        | Local Preview `localhost:4321` |
+## Scripts
 
-Make commands
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server on port 4321. |
+| `npm run build` | Generate the static site in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run check` | Type-check `.astro` and TypeScript files. |
+| `npm run lint` | Lint the source code with ESLint. |
 
-|     | Command          | Action                                        |
-| :-- | :--------------- | :-------------------------------------------- |
-| ⚙️  | `build`          | Build image for development.                 |
-| ⚙️  | `dev-server`     | Running a development server on Docker.      |
-| ⚙️  | `dev`            | Enter the container in bash mode.            |
-| ⚙️  | `run`            | Run the app (dev mode, exposes port 5173).   |
-| ⚙️  | `build-prod`     | Create production Build.                     |
-| ⚙️  | `run-prod`       | Run the production app.                      |
+## Environment variables
 
-## 🐙 Contributing
+Set these variables both in `.env` and in your deployment provider:
 
-Pull requests are welcome. For major changes, please open an issue first
-to discuss what you would like to change.
+```text
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
 
-Please make sure to update tests as appropriate.
+The EmailJS template must use `from_name`, `from_email` and `message` as variables. These values are public by design; never put private credentials in `VITE_*` variables.
 
+## Routes and translations
 
-## 🔑 License
+Every language has its own URL: `/en/` and `/es/`. The root path `/` redirects to `/en/` (configured in `vercel.json`). Translation dictionaries live in `src/i18n/en.json` and `src/i18n/es.json`, and are accessed through the typed `t()` helper.
+
+## Project structure
+
+```text
+src/
+  components/   Presentational Astro components grouped by feature
+  i18n/         Dictionaries, language detection and route helpers
+  layouts/      Shared HTML layout and metadata
+  lib/          Framework-agnostic modules (site data, theme, contact form)
+  pages/        File-based routes and SEO endpoints
+  styles/       Global CSS and Tailwind theme
+```
+
+## Deployment
+
+The project is a static site deployed on Vercel. No Docker configuration is required: Vercel runs `npm run build` and serves `dist/`.
+
+## License
 
 [MIT](LICENSE.txt)
-
-
-<div align="center">
-  🌵 <strong>Crafted by — mmarcode</strong>
-</div>

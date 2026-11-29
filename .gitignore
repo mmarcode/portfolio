@@ -23,6 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
+# build metadata
+.astro/
+.vercel/
+
 # env
 .env
 .env.*
+!.env.example

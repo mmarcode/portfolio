@@ -1,0 +1,24 @@
+---
+const stars = Array.from({ length: 30 }, (_, index) => ({
+  top: `${(index * 37) % 100}%`,
+  left: `${(index * 61) % 100}%`,
+  opacity: 0.2 + (index % 5) * 0.12,
+  delay: `${index * 0.1}s`,
+  color:
+    index % 2 === 0 ? 'bg-blue-800' : index % 3 === 0 ? 'bg-violet-700' : 'bg-secondary',
+}))
+---
+
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  {
+    stars.map((star) => (
+      <span
+        class:list={[
+          'absolute h-1 w-1 animate-[star-pulse_2s_ease-in-out_infinite] rounded-full',
+          star.color,
+        ]}
+        style={`top: ${star.top}; left: ${star.left}; opacity: ${star.opacity}; animation-delay: ${star.delay};`}
+      />
+    ))
+  }
+</div>
